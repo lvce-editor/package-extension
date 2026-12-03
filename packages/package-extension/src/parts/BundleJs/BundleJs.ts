@@ -1,3 +1,5 @@
+import type { Plugin } from 'rollup'
+
 export const bundleJs = async (
   input: string,
   outFile: string,
@@ -9,10 +11,8 @@ export const bundleJs = async (
   const { nodeResolve } = await import('@rollup/plugin-node-resolve')
   const commonJsModule = await import('@rollup/plugin-commonjs')
   const jsonModule = await import('@rollup/plugin-json')
-  const commonJs = commonJsModule.default as unknown as (
-    ...args: readonly any[]
-  ) => any
-  const json = jsonModule.default as unknown as (...args: readonly any[]) => any
+  const commonJs = commonJsModule.default as unknown as () => Plugin
+  const json = jsonModule.default as unknown as () => Plugin
 
   const workerOutput = await rollup({
     input,

@@ -17,10 +17,7 @@ const getGitCommitDateFromGit = async (cwd: string): Promise<string | null> => {
       reject: false,
     },
   )
-  if (exitCode) {
-    return null
-  }
-  if (!stdout || stdout.trim() === '') {
+  if (exitCode || !stdout || stdout.trim() === '') {
     return null
   }
   return toIsoString(Date.parse(stdout.trim()))
