@@ -1,10 +1,6 @@
 import type { Plugin } from 'rollup'
 
-export const bundleJs = async (
-  input: string,
-  outFile: string,
-  sourceMap: boolean = true,
-): Promise<void> => {
+export const bundleJs = async (input: string, outFile: string, sourceMap: boolean = true): Promise<void> => {
   const { babel } = await import('@rollup/plugin-babel')
   const { default: pluginTypeScript } = await import('@babel/preset-typescript')
   const { rollup } = await import('rollup')

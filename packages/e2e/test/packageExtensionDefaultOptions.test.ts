@@ -11,10 +11,7 @@ test('packageExtension with default options creates tar.br in inDir', async () =
   const extractDir = await getTmpDir()
   const defaultOutFile = join(extensionDir, 'extension.tar.br')
 
-  await writeFile(
-    join(extensionDir, 'extension.json'),
-    JSON.stringify({ name: 'test', version: '1.0.0' }, null, 2) + '\n',
-  )
+  await writeFile(join(extensionDir, 'extension.json'), JSON.stringify({ name: 'test', version: '1.0.0' }, null, 2) + '\n')
 
   await packageExtension({
     inDir: extensionDir,
@@ -26,8 +23,6 @@ test('packageExtension with default options creates tar.br in inDir', async () =
 
   await extract(defaultOutFile, extractDir)
 
-  const extractedExtensionJson = JSON.parse(
-    await readFile(join(extractDir, 'extension.json'), 'utf8'),
-  )
+  const extractedExtensionJson = JSON.parse(await readFile(join(extractDir, 'extension.json'), 'utf8'))
   expect(extractedExtensionJson.name).toBe('test')
 })

@@ -9,24 +9,17 @@ const toIsoString = (timestamp: number): string | null => {
 }
 
 const getGitCommitDateFromGit = async (cwd: string): Promise<string | null> => {
-  const { exitCode, stdout } = await execa(
-    'git',
-    ['log', '-1', '--format=%cI'],
-    {
-      cwd,
-      reject: false,
-    },
-  )
+  const { exitCode, stdout } = await execa('git', ['log', '-1', '--format=%cI'], {
+    cwd,
+    reject: false,
+  })
   if (exitCode || !stdout || stdout.trim() === '') {
     return null
   }
   return toIsoString(Date.parse(stdout.trim()))
 }
 
-export const getLastUpdatedDate = async (
-  env: NodeJS.ProcessEnv = process.env,
-  cwd: string = process.cwd(),
-): Promise<string | null> => {
+export const getLastUpdatedDate = async (env: NodeJS.ProcessEnv = process.env, cwd: string = process.cwd()): Promise<string | null> => {
   const { GIT_COMMIT_DATE } = env
   if (GIT_COMMIT_DATE) {
     const timestampInSeconds = Number(GIT_COMMIT_DATE)

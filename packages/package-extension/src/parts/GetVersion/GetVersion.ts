@@ -1,18 +1,11 @@
 import { execa } from 'execa'
 
 const getGitTagFromGit = async (): Promise<string> => {
-  const { exitCode, stderr, stdout } = await execa(
-    'git',
-    ['describe', '--exact-match', '--tags'],
-    {
-      reject: false,
-    },
-  )
+  const { exitCode, stderr, stdout } = await execa('git', ['describe', '--exact-match', '--tags'], {
+    reject: false,
+  })
   if (exitCode) {
-    if (
-      exitCode === 128 &&
-      stderr.startsWith('fatal: no tag exactly matches')
-    ) {
+    if (exitCode === 128 && stderr.startsWith('fatal: no tag exactly matches')) {
       return '0.0.0-dev'
     }
     return '0.0.0-dev'
@@ -23,9 +16,7 @@ const getGitTagFromGit = async (): Promise<string> => {
   return stdout
 }
 
-export const getVersion = async (
-  env: NodeJS.ProcessEnv = process.env,
-): Promise<string> => {
+export const getVersion = async (env: NodeJS.ProcessEnv = process.env): Promise<string> => {
   const { GIT_TAG, RG_VERSION } = env
   if (RG_VERSION) {
     if (RG_VERSION.startsWith('v')) {

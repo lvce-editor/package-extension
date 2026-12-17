@@ -34,10 +34,7 @@ export const packageExtension = async ({
   }
 
   if (extensionJson !== null) {
-    await writeFile(
-      extensionJsonPath,
-      JSON.stringify(extensionJson, null, 2) + '\n',
-    )
+    await writeFile(extensionJsonPath, JSON.stringify(extensionJson, null, 2) + '\n')
   }
 
   if (highestCompression) {

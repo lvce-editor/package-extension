@@ -15,10 +15,7 @@ test('packageExtension adds lastUpdated from git commit to extension.json', asyn
     name: 'test-extension',
   }
 
-  await writeFile(
-    extensionJsonPath,
-    JSON.stringify(originalExtensionJson, null, 2) + '\n',
-  )
+  await writeFile(extensionJsonPath, JSON.stringify(originalExtensionJson, null, 2) + '\n')
 
   await execa('git', ['init'], { cwd: extensionDir })
   await execa('git', ['config', 'user.email', 'test@example.com'], {
@@ -44,9 +41,7 @@ test('packageExtension adds lastUpdated from git commit to extension.json', asyn
     writeLastUpdatedFromGitCommit: true,
   })
 
-  const updatedExtensionJson = JSON.parse(
-    await readFile(extensionJsonPath, 'utf8'),
-  )
+  const updatedExtensionJson = JSON.parse(await readFile(extensionJsonPath, 'utf8'))
   expect(updatedExtensionJson.name).toBe('test-extension')
   expect(updatedExtensionJson.description).toBe('Test extension')
   expect(typeof updatedExtensionJson.lastUpdated).toBe('string')

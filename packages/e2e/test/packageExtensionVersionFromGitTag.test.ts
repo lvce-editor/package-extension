@@ -14,10 +14,7 @@ test('packageExtension adds version from git tag to extension.json', async () =>
     name: 'test-extension',
   }
 
-  await writeFile(
-    extensionJsonPath,
-    JSON.stringify(originalExtensionJson, null, 2) + '\n',
-  )
+  await writeFile(extensionJsonPath, JSON.stringify(originalExtensionJson, null, 2) + '\n')
 
   await packageExtension({
     env: { ...process.env, GIT_TAG: 'v2.3.4' },
@@ -26,9 +23,7 @@ test('packageExtension adds version from git tag to extension.json', async () =>
     writeVersionFromGitTag: true,
   })
 
-  const updatedExtensionJson = JSON.parse(
-    await readFile(extensionJsonPath, 'utf8'),
-  )
+  const updatedExtensionJson = JSON.parse(await readFile(extensionJsonPath, 'utf8'))
   expect(updatedExtensionJson.name).toBe('test-extension')
   expect(updatedExtensionJson.description).toBe('Test extension')
   expect(updatedExtensionJson.version).toBe('2.3.4')
@@ -44,10 +39,7 @@ test('packageExtension adds version from git tag without v prefix to extension.j
     version: '1.0.0',
   }
 
-  await writeFile(
-    extensionJsonPath,
-    JSON.stringify(originalExtensionJson, null, 2) + '\n',
-  )
+  await writeFile(extensionJsonPath, JSON.stringify(originalExtensionJson, null, 2) + '\n')
 
   await packageExtension({
     env: { ...process.env, GIT_TAG: '3.5.6' },
@@ -56,9 +48,7 @@ test('packageExtension adds version from git tag without v prefix to extension.j
     writeVersionFromGitTag: true,
   })
 
-  const updatedExtensionJson = JSON.parse(
-    await readFile(extensionJsonPath, 'utf8'),
-  )
+  const updatedExtensionJson = JSON.parse(await readFile(extensionJsonPath, 'utf8'))
   expect(updatedExtensionJson.name).toBe('test-extension')
   expect(updatedExtensionJson.version).toBe('3.5.6')
 })

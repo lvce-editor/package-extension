@@ -14,11 +14,7 @@ const getTmpDir = (): Promise<string> => {
 
 const extract = async (inFile: string, outDir: string): Promise<void> => {
   await mkdir(outDir, { recursive: true })
-  await pipeline(
-    createReadStream(inFile),
-    createBrotliDecompress(),
-    tar.extract(outDir),
-  )
+  await pipeline(createReadStream(inFile), createBrotliDecompress(), tar.extract(outDir))
 }
 
 test('compress', async () => {
@@ -36,10 +32,7 @@ test('compressFasterButWithLowerCompression', async () => {
   const tmpDir2 = await getTmpDir()
   const tmpDir3 = await getTmpDir()
   await writeFile(`${tmpDir}/abc.txt`, 'abc')
-  await Compress.compressFasterButWithLowerCompression(
-    tmpDir,
-    `${tmpDir2}/result.tar.br`,
-  )
+  await Compress.compressFasterButWithLowerCompression(tmpDir, `${tmpDir2}/result.tar.br`)
   await extract(`${tmpDir2}/result.tar.br`, tmpDir3)
   expect(await readFile(`${tmpDir3}/abc.txt`, 'utf8')).toBe('abc')
 })
