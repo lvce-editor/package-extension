@@ -17,10 +17,7 @@ test('packageExtension with highestCompression creates valid tar.br file', async
     version: '2.0.0',
   }
 
-  await writeFile(
-    join(extensionDir, 'extension.json'),
-    JSON.stringify(extensionJson, null, 2) + '\n',
-  )
+  await writeFile(join(extensionDir, 'extension.json'), JSON.stringify(extensionJson, null, 2) + '\n')
   await writeFile(join(extensionDir, 'file.txt'), 'test content\n')
 
   await packageExtension({
@@ -36,9 +33,7 @@ test('packageExtension with highestCompression creates valid tar.br file', async
 
   await extract(outFile, extractDir)
 
-  const extractedExtensionJson = JSON.parse(
-    await readFile(join(extractDir, 'extension.json'), 'utf8'),
-  )
+  const extractedExtensionJson = JSON.parse(await readFile(join(extractDir, 'extension.json'), 'utf8'))
   expect(extractedExtensionJson.name).toBe('test-extension-2')
 
   const extractedFile = await readFile(join(extractDir, 'file.txt'), 'utf8')
