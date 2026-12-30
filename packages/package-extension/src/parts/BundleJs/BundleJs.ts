@@ -1,5 +1,8 @@
 import type { Plugin } from 'rollup'
 
+// published javascript doesn't need the typescript transform, and babel prints a note for files larger than 500KB
+const nodeModulesJsRegex = /\/node_modules\/.*\.jsx?$/
+
 export const bundleJs = async (input: string, outFile: string, sourceMap: boolean = true): Promise<void> => {
   const { babel } = await import('@rollup/plugin-babel')
   const { default: pluginTypeScript } = await import('@babel/preset-typescript')
@@ -11,10 +14,12 @@ export const bundleJs = async (input: string, outFile: string, sourceMap: boolea
   const json = jsonModule.default as unknown as () => Plugin
 
   const workerOutput = await rollup({
+    external: ['electron'],
     input,
     plugins: [
       babel({
         babelHelpers: 'bundled',
+        exclude: nodeModulesJsRegex,
         extensions: ['.js', '.jsx', '.ts', '.tsx'],
         presets: [pluginTypeScript],
       }),
